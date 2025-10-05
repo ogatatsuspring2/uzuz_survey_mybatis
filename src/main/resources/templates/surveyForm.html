@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>回答入力</title>
+</head>
+<body>
+  <h2>わんちゃん暮らし改善アンケートフォーム</h2>
+  <form th:action="@{/SaveSurvey}" th:object="${surveyForm}" method="post">
+    <p>名前：
+      <input type="text" th:field="*{name}">	
+	  <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red;"></span>
+    </p>
+    <p>年齢：
+      <input type="number" name="age" maxlength = "3" th:field="*{age}">
+	  <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color:red;"></span>
+    <p>性別：
+      <input type="radio" name="sex" value="1" checked>オス
+      <input type="radio" name="sex" value="2">メス
+	  <span th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}" style="color:red;"></span>
+    </p>
+    <p> 満足度：
+      <select name="satisfaction_level">
+        <option value="5">とても満足</option>
+        <option value="4">満足      </option>
+        <option value="3">普通      </option>
+        <option value="2">不満      </option>
+        <option value="1">とても不満</option>
+      </select>
+	  <span th:if="${#fields.hasErrors('satisfaction_level')}" th:errors="*{satisfaction_level}" style="color:red;"></span>
+     </p>
+    <p>飼い主へのご意見・ご感想をご記入ください：<br>
+      <textarea name="message" rows="4" cols="50" maxlength = "250"></textarea>
+	  <span th:if="${#fields.hasErrors('message')}" th:errors="*{message}" style="color:red;"></span>
+    </p>
+    <input type="submit" value="回答する(SaveSurveyを起動)">
+  </form>
+  <br>
+  <a href="/ShowAllSurvey">回答一覧画面へ</a>
+</body>
+</html>

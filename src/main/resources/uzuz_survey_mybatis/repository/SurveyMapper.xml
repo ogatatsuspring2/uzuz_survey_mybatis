@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="uzuz_survey_mybatis.repository.SurveyMapper">
+
+
+
+  <!-- 全件検索 -->
+  <select id="selectAll" resultType="uzuz_survey_mybatis.entity.Survey">
+    select
+      name, age, sex, satisfaction_level as satisfactionLevel, message, time
+    from
+      survey
+    order by
+      time
+  </select>
+  
+  
+  
+  <!-- 登録 -->
+  <insert id="insert">
+    insert into
+      survey( name, age, sex, satisfaction_level, message, time )
+      values( #{name}, #{age}, #{sex}, #{satisfactionLevel}, #{message}, current_timestamp )
+  </insert>
+  
+  
+  
+</mapper>
